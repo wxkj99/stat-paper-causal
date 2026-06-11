@@ -1,0 +1,31 @@
+{
+  "enabled": true,
+  "hits": 4,
+  "misses": 0,
+  "events": [
+    {
+      "method": "ignore_cost",
+      "cache_hit": true,
+      "cache_key": "76310075482947f1e8a6c14b014dc37b000f7be6a369a032af6ae8ac2e6664a9",
+      "cache_dir": "runs\\_cache\\paper1\\paper1_ohie_rx\\ignore_cost\\76310075482947f1e8a6c14b014dc37b000f7be6a369a032af6ae8ac2e6664a9"
+    },
+    {
+      "method": "direct_ratio",
+      "cache_hit": true,
+      "cache_key": "e703bbe56b72285e431c173b546bc1d772affd1e726abcfa54981dd573e7313d",
+      "cache_dir": "runs\\_cache\\paper1\\paper1_ohie_rx\\direct_ratio\\e703bbe56b72285e431c173b546bc1d772affd1e726abcfa54981dd573e7313d"
+    },
+    {
+      "method": "linear_parametric",
+      "cache_hit": true,
+      "cache_key": "dfecdeb9ecc412adc3baf81ec35e781026c7f4b5eba6b10621e9dc0cab3e8ad6",
+      "cache_dir": "runs\\_cache\\paper1\\paper1_ohie_rx\\linear_parametric\\dfecdeb9ecc412adc3baf81ec35e781026c7f4b5eba6b10621e9dc0cab3e8ad6"
+    },
+    {
+      "method": "instrumental_forest",
+      "cache_hit": true,
+      "cache_key": "6b902c0595be1ea53f2d52528798937d7347841dd64406556cb30c45e57a1ec7",
+      "cache_dir": "runs\\_cache\\paper1\\paper1_ohie_rx\\instrumental_forest\\6b902c0595be1ea53f2d52528798937d7347841dd64406556cb30c45e57a1ec7"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "status": "complete",
+  "timestamp_utc": "2026-06-04T06:51:19.522699+00:00",
+  "run_name": "paper1_ohie_doc",
+  "config_path": "configs/paper1_ohie_doc.yaml",
+  "run_fingerprint": {
+    "config_sha256": "487be9207ae83777d20a50a76a295072f29955c5fa829af5b4086c280a84301e",
+    "data_path": "D:\\stat-paper\\processed\\ohie\\ohie_processed.csv",
+    "data_exists": true,
+    "data_sha256": "79825a1b7fee436deed9d25587cc7e13b6e6f6952033ff818572e249bcc268ab",
+    "git_available": true,
+    "git_commit": "ec4f30a4ec1fa9044bf707cdaa2985c366058599",
+    "git_branch": "main",
+    "git_dirty": true,
+    "source_tree_sha256": "827fa8572fae241efa52c68e4fbf2f8c9e48fe7c02f8897d687f584417060f6d",
+    "git_diff_sha256": "5ad5ba58f6f8c3cb34dcc411e4db84b1c2bbc74d749eada432427b939d54296c",
+    "cache_source_tree_sha256": "ba2f1988e3ae7cedebc6e4843ebbf7a9e0b54cbc1a6015512d12629a3fc6f8dd",
+    "git_cache_source_sha256": "b90e254469f93c86e4773e28994c45bb80418edef6201b242554a1557f62fed7",
+    "git_status": [
+      "M scripts/audit_current_runs.py",
+      " M src/stat_paper/run_utils.py",
+      " M src/stat_paper_3/alignment.py",
+      "?? budget_constrained_causal_allocation_thesis_draft_v0_3.tex",
+      "?? experimenter_codex_prompt_for_thesis_results.md"
+    ]
+  },
+  "cache": {
+    "enabled": true,
+    "hits": 4,
+    "misses": 0
+  }
+}

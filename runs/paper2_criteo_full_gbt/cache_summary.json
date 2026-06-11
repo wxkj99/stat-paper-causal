@@ -1,0 +1,25 @@
+{
+  "enabled": true,
+  "hits": 3,
+  "misses": 0,
+  "events": [
+    {
+      "method": "gbt_ignore_cost",
+      "cache_hit": true,
+      "cache_key": "acfe93706f2977068dff262acdc5d4930d9cd001a0d66b135be698529a645957",
+      "cache_dir": "runs\\_cache\\paper2\\paper2_criteo_full_gbt\\gbt_ignore_cost\\acfe93706f2977068dff262acdc5d4930d9cd001a0d66b135be698529a645957"
+    },
+    {
+      "method": "gbt_direct_ratio",
+      "cache_hit": true,
+      "cache_key": "5d2c6dd17e525fac89abb5bca829d8e2753afbe664d9ed8b16f75f023c4515ed",
+      "cache_dir": "runs\\_cache\\paper2\\paper2_criteo_full_gbt\\gbt_direct_ratio\\5d2c6dd17e525fac89abb5bca829d8e2753afbe664d9ed8b16f75f023c4515ed"
+    },
+    {
+      "method": "gbt_direct_roi",
+      "cache_hit": true,
+      "cache_key": "abac77761aba47744d174798986b94cd0c3b4d7ff0f39920d2bedeb16d8aa03d",
+      "cache_dir": "runs\\_cache\\paper2\\paper2_criteo_full_gbt\\gbt_direct_roi\\abac77761aba47744d174798986b94cd0c3b4d7ff0f39920d2bedeb16d8aa03d"
+    }
+  ]
+}

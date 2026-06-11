@@ -1,0 +1,83 @@
+{
+  "timestamp_utc": "2026-06-04T06:53:18.137438+00:00",
+  "python_version": "3.11.14",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "package_versions": {
+    "econml": "0.16.0",
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.5.2",
+    "PyYAML": "6.0.3",
+    "torch": "2.11.0+cu130",
+    "lightgbm": "4.6.0"
+  },
+  "run_fingerprint": {
+    "config_sha256": "4939c98aa6c2b6f50a188212751d77fab190b6863ca870bebb203412df5e81e0",
+    "data_path": "D:\\stat-paper\\processed\\criteo\\criteo_full.csv",
+    "data_exists": true,
+    "data_sha256": "3c82af126c91938f877132f5863704dc65db3c779a28a9b0539d28e75331cb42",
+    "git_available": true,
+    "git_commit": "ec4f30a4ec1fa9044bf707cdaa2985c366058599",
+    "git_branch": "main",
+    "git_dirty": true,
+    "source_tree_sha256": "827fa8572fae241efa52c68e4fbf2f8c9e48fe7c02f8897d687f584417060f6d",
+    "git_diff_sha256": "5ad5ba58f6f8c3cb34dcc411e4db84b1c2bbc74d749eada432427b939d54296c",
+    "cache_source_tree_sha256": "ba2f1988e3ae7cedebc6e4843ebbf7a9e0b54cbc1a6015512d12629a3fc6f8dd",
+    "git_cache_source_sha256": "b90e254469f93c86e4773e28994c45bb80418edef6201b242554a1557f62fed7",
+    "git_status": [
+      "M scripts/audit_current_runs.py",
+      " M src/stat_paper/run_utils.py",
+      " M src/stat_paper_3/alignment.py",
+      "?? budget_constrained_causal_allocation_thesis_draft_v0_3.tex",
+      "?? experimenter_codex_prompt_for_thesis_results.md"
+    ]
+  },
+  "resolved_runtime": {
+    "budgets": [
+      0.0008242954,
+      0.0016485908,
+      0.0025759231,
+      0.0034002185,
+      0.0043275509,
+      0.0051518463,
+      0.006903474,
+      0.0085520648,
+      0.0103036925,
+      0.0128796157,
+      0.0171041296
+    ],
+    "methods": {
+      "gbt_ignore_cost": {
+        "max_iter": 200,
+        "max_leaf_nodes": 63,
+        "learning_rate": 0.1,
+        "min_samples_leaf": 100,
+        "l2_regularization": 1.0
+      },
+      "gbt_direct_ratio": {
+        "max_iter": 200,
+        "max_leaf_nodes": 63,
+        "learning_rate": 0.1,
+        "min_samples_leaf": 100,
+        "l2_regularization": 1.0,
+        "eps": 0.0005
+      },
+      "gbt_direct_roi": {
+        "num_leaves": 255,
+        "learning_rate": 0.05,
+        "num_boost_round": 1000,
+        "min_child_samples": 100,
+        "feature_fraction": 0.8,
+        "bagging_fraction": 0.8,
+        "bagging_freq": 5,
+        "early_stopping_rounds": 50,
+        "val_fraction": 0.2
+      }
+    },
+    "cache": {
+      "enabled": true,
+      "root": "runs\\_cache\\paper2\\paper2_criteo_full_gbt"
+    }
+  },
+  "evaluation_mode": "ipw"
+}

@@ -1,0 +1,9 @@
+{
+  "environment_setup": "uv sync --extra dev --extra r --extra gbt completed",
+  "R": "R 4.5.3 available via R.exe/Rscript.exe",
+  "rpy2": "3.6.7 available",
+  "grf": "2.6.1 available",
+  "lightgbm": "4.6.0 available",
+  "skipped_methods": "none",
+  "notes": "Torch reported CUDA unavailable during neural Criteo runs; runs completed on CPU."
+}

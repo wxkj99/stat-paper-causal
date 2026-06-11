@@ -1,0 +1,28 @@
+# Local generated data retained outside git because of size and redistribution limits.
+processed/**/*.csv
+
+# Full-data Criteo curve exports are too large for ordinary GitHub git pushes.
+runs/paper2_criteo_full_gbt/*_curve.csv
+
+# Local raw data and archives.
+OHIE_Public_Use_Files/
+criteo-uplift-v2.1.csv
+criteo-research-uplift-v2.1.csv.gz
+*.zip
+*.tar
+*.tar.gz
+*.7z
+
+# Python/runtime caches.
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# Manuscript/build artifacts are intentionally excluded from this repository.
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
