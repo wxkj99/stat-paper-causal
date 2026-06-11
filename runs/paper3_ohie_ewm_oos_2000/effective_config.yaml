@@ -1,0 +1,49 @@
+run_name: paper3_ohie_ewm_oos_2000
+output_dir: runs
+seed: 42
+data:
+  path: processed/ohie/ohie_processed.csv
+  sample_filter_col: sample_paper3_strict
+  sample_mode: base
+  treatment_col: treatment
+  outcome_col: Y_health_12m
+  enrollment_col: M_enrolled
+  income_col: X3_income
+  children_col: X3_children
+  household_col: household_id
+  strict_children_source_col: num19_0m
+  cost_col_main: C_per_enrollee_3300
+  cost_per_enrollee: 3300.0
+  alt_cost_col: C_annual_spend
+  propensity:
+    mode: estimated
+    feature_cols:
+    - X_conf_numhh
+    - X_conf_week
+policy:
+  children_cap: 2
+  threshold_min: 0
+  threshold_max: 500
+  threshold_step: 50
+  status_quo_threshold: 138.0
+rules:
+  budget: 1377.0
+  budget_source: status_quo_main
+  modified_alpha: 0.05
+  gaussian_draws: 10000
+  tradeoff_lambda: 1.0
+  welfare_conversion: 60000.0
+bootstrap:
+  enabled: false
+  mode: fixed_policy
+  n_bootstrap: 200
+  alpha: 0.05
+  seed: 42
+monte_carlo:
+  enabled: true
+  n_replications: 2000
+  sample_size: null
+  sampling: half_split_oos
+  seed: 202606
+  critical_value_source: empirical_population
+  tolerance: 1.0e-09

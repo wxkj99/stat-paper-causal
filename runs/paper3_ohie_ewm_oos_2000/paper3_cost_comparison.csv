@@ -1,0 +1,6 @@
+scope,cost_definition,mean_cost
+full_sample,main_C_per_enrollee_3300,943.5163605854386
+status_quo_138,main_C_per_enrollee_3300,881.3741027314254
+status_quo_138,budget_calibration_3300,881.3741027314254
+full_sample,alt_C_annual_spend,1217.5075976507878
+status_quo_138,alt_C_annual_spend,1134.2211242658711

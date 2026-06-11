@@ -1,0 +1,43 @@
+{
+  "status": "complete",
+  "timestamp_utc": "2026-06-11T18:07:23.394399+00:00",
+  "run_name": "paper3_ohie_ewm_oos_2000",
+  "config_path": "configs/paper3_ohie_ewm_oos_2000.yaml",
+  "run_fingerprint": {
+    "config_sha256": "8404894fabaa276ec7a325c3c018df26ac2969f02ea4c92d27203c8e5478b01d",
+    "data_path": "D:\\stat-paper\\processed\\ohie\\ohie_processed.csv",
+    "data_exists": true,
+    "data_sha256": "79825a1b7fee436deed9d25587cc7e13b6e6f6952033ff818572e249bcc268ab",
+    "git_available": true,
+    "git_commit": "ab2f92e2d86f8210b993dae582def432a53b0bae",
+    "git_branch": "main",
+    "git_dirty": true,
+    "source_tree_sha256": "76cbb364baf914efd5fd9e89e8be1cd33e28e301f00742bd4e542d51b91b577d",
+    "git_diff_sha256": "3796373f96e9c75556502799584cdb884d9e864665334675dbe3974b1022b221",
+    "cache_source_tree_sha256": "ba2f1988e3ae7cedebc6e4843ebbf7a9e0b54cbc1a6015512d12629a3fc6f8dd",
+    "git_cache_source_sha256": "b90e254469f93c86e4773e28994c45bb80418edef6201b242554a1557f62fed7",
+    "git_status": [
+      "M src/stat_paper_3/monte_carlo.py",
+      "?? causal_learning_resource_constrained_decision_making_review_final-1.zip",
+      "?? causal_learning_resource_constrained_decision_making_review_v0607.tex",
+      "?? causal_learning_resource_constrained_decision_making_review_v0607_notation_build/",
+      "?? causal_learning_resource_constrained_decision_making_review_v0607_notation_update.zip",
+      "?? causal_learning_resource_constrained_decision_making_review_v0608_table_appendix_update.zip",
+      "?? causal_learning_resource_constrained_decision_making_review_v0611_monte_carlo_update.zip",
+      "?? causal_learning_resource_constrained_decision_making_review_v1_2_bundle(1).zip",
+      "?? causal_learning_resource_constrained_decision_making_review_v1_5_bundle.zip",
+      "?? causal_learning_resource_constrained_decision_making_review_v1_5_bundle/",
+      "?? causal_learning_resource_constrained_decision_making_review_v1_5_bundle_formatted_compiled.zip",
+      "?? compile_final_1_20260612_014752/",
+      "?? compile_v0607_notation_update_20260607_185252/",
+      "?? compile_v0608_table_appendix_update_20260608_204043/",
+      "?? compile_v0611_background_cleanup_20260611_231859/",
+      "?? compile_v0611_monte_carlo_update_20260612_011408/",
+      "?? configs/paper3_ohie_ewm_oos.yaml",
+      "?? configs/paper3_ohie_ewm_oos_2000.yaml",
+      "?? experimenter_codex_prompt_for_thesis_results.md",
+      "?? qiuzhen_template_latex/"
+    ]
+  },
+  "effective_budget": 1384.9376736130532
+}

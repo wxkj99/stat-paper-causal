@@ -12,6 +12,7 @@ from stat_paper_3.policy import PolicyGrid
 
 
 MONTE_CARLO_RULES = ("sample_analog", "modified_sample_analog", "tradeoff")
+SUPPORTED_SAMPLING_MODES = {"bootstrap", "half_split_oos"}
 
 
 @dataclass(slots=True)
@@ -40,7 +41,8 @@ def run_paper3_monte_carlo(
     mc = config.monte_carlo
     if mc.n_replications <= 0:
         raise ValueError("monte_carlo.n_replications must be positive.")
-    if mc.sampling.lower() != "bootstrap":
+    sampling_mode = mc.sampling.lower()
+    if sampling_mode not in SUPPORTED_SAMPLING_MODES:
         raise ValueError(f"Unsupported monte_carlo.sampling: {mc.sampling}")
     if mc.critical_value_source.lower() != "empirical_population":
         raise ValueError(
@@ -57,13 +59,17 @@ def run_paper3_monte_carlo(
     )
     _validate_policy_grid_alignment(policy_matrix=policy_matrix, grid=grid)
 
-    sample_size = len(income) if mc.sample_size is None else int(mc.sample_size)
-    if sample_size <= 0:
-        raise ValueError("monte_carlo.sample_size must be positive when provided.")
-
     benefit_hat = np.asarray(dataset.benefit_hat, dtype=float)
     cost_hat = np.asarray(dataset.cost_hat, dtype=float)
     n_obs = len(benefit_hat)
+    if sampling_mode == "half_split_oos":
+        sample_size = n_obs // 2 if mc.sample_size is None else int(mc.sample_size)
+    else:
+        sample_size = n_obs if mc.sample_size is None else int(mc.sample_size)
+    if sample_size <= 0:
+        raise ValueError("monte_carlo.sample_size must be positive when provided.")
+    if sampling_mode == "half_split_oos" and sample_size >= n_obs:
+        raise ValueError("half_split_oos requires monte_carlo.sample_size to be smaller than the dataset size.")
     critical_value = float(grid.modified_critical_value)
 
     population_values = policy_matrix.matrix @ np.column_stack([benefit_hat, cost_hat]) / n_obs
@@ -87,8 +93,17 @@ def run_paper3_monte_carlo(
     cost_sq = cost_hat ** 2
 
     for replication in range(mc.n_replications):
-        indices = rng.integers(0, n_obs, size=sample_size)
-        counts = np.bincount(indices, minlength=n_obs).astype(float)
+        if sampling_mode == "half_split_oos":
+            train_idx = rng.choice(n_obs, size=sample_size, replace=False)
+            counts = np.zeros(n_obs, dtype=float)
+            counts[train_idx] = 1.0
+            eval_counts = 1.0 - counts
+            evaluation_size = int(eval_counts.sum())
+        else:
+            indices = rng.integers(0, n_obs, size=sample_size)
+            counts = np.bincount(indices, minlength=n_obs).astype(float)
+            eval_counts = None
+            evaluation_size = n_obs
         weighted = np.column_stack(
             [
                 benefit_hat * counts,
@@ -106,6 +121,26 @@ def run_paper3_monte_carlo(
         tradeoff_value_hat = welfare_hat - (
             config.rules.tradeoff_lambda / config.rules.welfare_conversion
         ) * np.maximum(budget_hat - budget, 0.0)
+        if eval_counts is None:
+            evaluation_welfare = population_welfare
+            evaluation_budget = population_budget
+            evaluation_opt_idx = population_opt_idx
+        else:
+            evaluation_values = policy_matrix.matrix @ np.column_stack(
+                [benefit_hat * eval_counts, cost_hat * eval_counts]
+            ) / evaluation_size
+            evaluation_welfare = evaluation_values[:, 0]
+            evaluation_budget = evaluation_values[:, 1]
+            evaluation_opt_idx = _select_best_index(
+                feasible=evaluation_budget <= budget,
+                objective=evaluation_welfare,
+                budget_hat=evaluation_budget,
+                is_empty_policy=is_empty_policy,
+                policy_id=policy_id,
+                empty_policy_idx=policy_matrix.empty_policy_idx,
+            )
+        evaluation_opt_welfare = float(evaluation_welfare[evaluation_opt_idx])
+        evaluation_opt_budget = float(evaluation_budget[evaluation_opt_idx])
 
         selected = {
             "sample_analog": _select_best_index(
@@ -128,19 +163,24 @@ def run_paper3_monte_carlo(
         }
 
         for rule, selected_idx in selected.items():
-            pop_welfare = float(population_welfare[selected_idx])
-            pop_budget = float(population_budget[selected_idx])
+            pop_welfare = float(evaluation_welfare[selected_idx])
+            pop_budget = float(evaluation_budget[selected_idx])
             budget_overrun = pop_budget - float(budget)
-            welfare_gap = population_opt_welfare - pop_welfare
+            welfare_gap = evaluation_opt_welfare - pop_welfare
             row: dict[str, object] = {
                 "replication": replication,
                 "rule": rule,
                 "policy_id": int(policy_id[selected_idx]),
+                "selection_size": int(sample_size),
+                "evaluation_size": int(evaluation_size),
                 "sample_welfare_hat": float(welfare_hat[selected_idx]),
                 "sample_budget_hat": float(budget_hat[selected_idx]),
                 "sample_budget_se": float(budget_se[selected_idx]),
                 "sample_modified_budget_bound": float(modified_budget_bound[selected_idx]),
                 "sample_tradeoff_value_hat": float(tradeoff_value_hat[selected_idx]),
+                "evaluation_opt_policy_id": int(policy_id[evaluation_opt_idx]),
+                "evaluation_opt_welfare": evaluation_opt_welfare,
+                "evaluation_opt_budget": evaluation_opt_budget,
                 "population_welfare": pop_welfare,
                 "population_budget": pop_budget,
                 "budget_overrun": budget_overrun,
@@ -264,11 +304,16 @@ def _draw_columns(draw_df: pd.DataFrame) -> list[str]:
         "threshold_0",
         "threshold_1",
         "threshold_2plus",
+        "selection_size",
+        "evaluation_size",
         "sample_welfare_hat",
         "sample_budget_hat",
         "sample_budget_se",
         "sample_modified_budget_bound",
         "sample_tradeoff_value_hat",
+        "evaluation_opt_policy_id",
+        "evaluation_opt_welfare",
+        "evaluation_opt_budget",
         "population_welfare",
         "population_budget",
         "budget_overrun",
@@ -297,6 +342,16 @@ def _summarize_draws(
     for rule in MONTE_CARLO_RULES:
         group = draw_df.loc[draw_df["rule"] == rule].copy()
         modal_thresholds, modal_share = _modal_thresholds(group)
+        avg_evaluation_opt_welfare = (
+            float(group["evaluation_opt_welfare"].mean())
+            if "evaluation_opt_welfare" in group
+            else population_opt_welfare
+        )
+        avg_evaluation_opt_budget = (
+            float(group["evaluation_opt_budget"].mean())
+            if "evaluation_opt_budget" in group
+            else population_opt_budget
+        )
         rows.append(
             {
                 "rule": rule,
@@ -322,9 +377,13 @@ def _summarize_draws(
                 "population_opt_policy_id": population_opt_policy_id,
                 "population_opt_welfare": population_opt_welfare,
                 "population_opt_budget": population_opt_budget,
+                "avg_evaluation_opt_welfare": avg_evaluation_opt_welfare,
+                "avg_evaluation_opt_budget": avg_evaluation_opt_budget,
                 "critical_value_source": critical_value_source,
                 "critical_value": critical_value,
                 "sample_size": sample_size,
+                "selection_size": int(group["selection_size"].iloc[0]) if "selection_size" in group else sample_size,
+                "evaluation_size": int(group["evaluation_size"].iloc[0]) if "evaluation_size" in group else sample_size,
                 "sampling_mode": sampling_mode,
                 "seed": seed,
             }

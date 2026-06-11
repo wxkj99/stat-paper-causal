@@ -11,6 +11,7 @@ Included retained runs:
 - `paper1_ohie_doc`
 - `paper2_criteo_full_gbt`
 - `paper3_ohie_ewm`, including the 500-replication empirical-population Monte Carlo diagnostic
+- `paper3_ohie_ewm_oos_2000`, a 2,000-replication half-split OOS Monte Carlo diagnostic
 
 Tracked repository contents:
 
