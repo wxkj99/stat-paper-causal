@@ -15,7 +15,9 @@ Run:
 
 - Config: `configs/paper3_ohie_ewm_oos_2000.yaml`
 - Output directory: `runs/paper3_ohie_ewm_oos_2000/`
-- Summary CSV: `reports/thesis_exports/table_paper3_monte_carlo_oos_2000.csv`
+- Summary CSV: `reports/thesis_exports/table_paper3_monte_carlo.csv`
+- Backward-compatible copy: `reports/thesis_exports/table_paper3_monte_carlo_oos_2000.csv`
+- LaTeX table fragment: `reports/thesis_exports/table_paper3_monte_carlo.tex`
 - Data SHA256: `79825a1b7fee436deed9d25587cc7e13b6e6f6952033ff818572e249bcc268ab`
 
 Results:
